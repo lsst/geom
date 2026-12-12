@@ -19,6 +19,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
 
+import math
 import unittest
 
 import numpy as np
@@ -296,6 +297,22 @@ class Box2ITestCase(lsst.utils.tests.TestCase):
         box.clip(geom.Box2I(geom.Point2I(-1, -2), geom.Point2I(5, 4), True))
         self.assertEqual(box, geom.Box2I(
             geom.Point2I(0, 0), geom.Point2I(5, 4), True))
+
+    def testMakeCenteredBoxHalfUp(self):
+        """Test that makeCenteredBox rounds half-integer coordinates up."""
+        for n in (0, 1, 5, 13):
+            size = geom.Extent2I(2 * n + 1, 2 * n + 1)
+            for center in (geom.Point2D(0.5, -0.5),
+                           geom.Point2D(1000.5, 2000.5),
+                           geom.Point2D(-1000.5, -2000.5),
+                           geom.Point2D(0.0, 1.0),
+                           geom.Point2D(2.0, 3.0)):
+                with self.subTest(size=size, center=center):
+                    self.assertEqual(
+                        geom.Box2I.makeCenteredBox(center, size).getMin(),
+                        geom.Point2I(math.floor(center.getX() + 0.5) - n,
+                                     math.floor(center.getY() + 0.5) - n),
+                    )
 
 
 class Box2DTestCase(lsst.utils.tests.TestCase):
