@@ -52,4 +52,4 @@ Integer and floating point boxes
 ================================
 
 The integer and floating point bounding boxes (`~lsst.geom.Box2I`/`~lsst.geom.Box2D`) that are defined in this package have fundamental differences in behavior that can be surprising, particularly when casting between them.
-The :ref:`lsst.afw.image` package details some of those differences in relation to how they interact with :ref:`~lsst.afw.image.Image` (the typical usage) at :ref:`float-int-bounding-boxes`.
+The :ref:`lsst.afw.image` package details some of those differences in relation to how they interact with `~lsst.afw.image.Image` (the typical usage) at :ref:`float-int-bounding-boxes`.

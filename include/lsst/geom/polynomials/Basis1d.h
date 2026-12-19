@@ -37,10 +37,10 @@ class Basis1d {
 public:
 
     /// A Function1d object that uses this basis.
-    using Function = ...;
+    using Function = Function1d<Basis1d>;
 
     /// The type returned by scale().
-    using Scaled = ...;
+    using Scaled = ScaledBasis1d<Basis1d>;
 
     /// Return the order of the basis.
     std::size_t getOrder() const;

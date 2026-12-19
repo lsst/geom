@@ -38,13 +38,13 @@ class Basis2d {
 public:
 
     /// A Function2d object that uses this basis.
-    using Function = ...;
+    using Function = Function2d<Basis2d>;
 
     /// The type returned by scale().
-    using Scaled = ...;
+    using Scaled = ScaledBasis2d<Basis2d>;
 
     /// The type returned by makeWorkspace().
-    using Workspace = ...;
+    using Workspace = PackedBasisWorkspace2d;
 
     /// Return the maximum order of the basis.
     std::size_t getOrder() const;

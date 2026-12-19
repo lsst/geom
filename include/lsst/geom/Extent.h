@@ -204,7 +204,7 @@ protected:
  *
  *  Much of the functionality of Extent is provided by its CRTP base class, ExtentBase.
  *
- *  See @ref geomOps for mathematical operators on Extent.
+ *  See the @sphinxref{lsst.geom-operators,table of operators} for the mathematical operators on Extent.
  */
 template <typename T, int N>
 class Extent : public ExtentBase<T, N> {
@@ -248,7 +248,7 @@ public:
 /**
  *  A coordinate class intended to represent offsets and dimensions (2-d specialization).
  *
- *  See @ref geomOps for mathematical operators on Extent.
+ *  See the @sphinxref{lsst.geom-operators,table of operators} for the mathematical operators on Extent.
  */
 template <typename T>
 class Extent<T, 2> : public ExtentBase<T, 2> {
@@ -301,7 +301,7 @@ public:
 /**
  *  A coordinate class intended to represent offsets and dimensions (3-d specialization).
  *
- *  See @ref geomOps for mathematical operators on Extent.
+ *  See the @sphinxref{lsst.geom-operators,table of operators} for the mathematical operators on Extent.
  */
 template <typename T>
 class Extent<T, 3> : public ExtentBase<T, 3> {

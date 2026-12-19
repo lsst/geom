@@ -100,7 +100,7 @@ public:
      * @exceptsafe Provides strong exception guarantee.
      *
      * @note If the SpherePoint is at a pole then longitude is set to 0.
-     * That provides predictable behavior for @ref bearingTo and @ref offset.
+     * That provides predictable behavior for bearingTo() and offset().
      */
     explicit SpherePoint(sphgeom::Vector3d const& vector);
 
@@ -266,7 +266,7 @@ public:
      *
      * @note Two points at the same pole will compare unequal if they have different longitudes,
      *      despite representing the same point on the unit sphere.
-     *      This is important because the behavior of @ref offset and @ref bearingTo
+     *      This is important because the behavior of offset() and bearingTo()
      *      depend on longitude, even at the pole.
      *
      * @warning Points whose @ref getLongitude(), @ref getLatitude(), or
@@ -341,12 +341,12 @@ public:
      * Return a point offset from this one along a great circle.
      *
      * For any point `A`, any angle `bearing` and any non-negative angle `amount`,
-     * if `B` = A.offset(bearing, amount)` then `A.bearingTo(B) = amount` and `A.separationTo(B) = amount`.
+     * if `B = A.offset(bearing, amount)` then `A.bearingTo(B) = amount` and `A.separationTo(B) = amount`.
      * Negative values of `amount` are supported in the obvious manner:
      * `A.offset(bearing, delta) = A.offset(bearing + 180*degrees, -delta)`
      *
      * @param bearing the direction in which to move this point, following
-     *                the conventions described in @ref bearingTo.
+     *                the conventions described in bearingTo().
      * @param amount the distance by which to move along the great circle defined by `bearing`
      * @returns a new point created by rotating this point. If the new point is at the pole
      * then its longitude will be 0.

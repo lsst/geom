@@ -163,7 +163,7 @@ protected:
 /**
  *  A coordinate class intended to represent absolute positions.
  *
- *  See @ref geomOps for mathematical operators on Point.
+ *  See the @sphinxref{lsst.geom-operators,table of operators} for the mathematical operators on Point.
  */
 template <typename T, int N>
 class Point : public PointBase<T, N> {
@@ -205,7 +205,7 @@ public:
 /**
  *  A coordinate class intended to represent absolute positions (2-d specialization).
  *
- *  See @ref geomOps for mathematical operators on Point.
+ *  See the @sphinxref{lsst.geom-operators,table of operators} for the mathematical operators on Point.
  */
 template <typename T>
 class Point<T, 2> : public PointBase<T, 2> {
@@ -262,7 +262,7 @@ public:
 /**
  *  A coordinate class intended to represent absolute positions (3-d specialization).
  *
- *  See @ref geomOps for mathematical operators on Point.
+ *  See the @sphinxref{lsst.geom-operators,table of operators} for the mathematical operators on Point.
  */
 template <typename T>
 class Point<T, 3> : public PointBase<T, 3> {
