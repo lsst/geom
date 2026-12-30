@@ -303,6 +303,17 @@ class Box2DTestCase(lsst.utils.tests.TestCase):
     def setUp(self):
         np.random.seed(1)
 
+    def testEmptyComparison(self):
+        """Test comparisons of empty boxes and others in both orders."""
+        empty = geom.Box2D()
+        full = geom.Box2D(geom.Point2D(1.0, 2.0), geom.Extent2D(3.0, 4.0))
+        for a, b in ((empty, full), (full, empty)):
+            self.assertFalse(a == b)
+            self.assertTrue(a != b)
+        for box in (empty, full):
+            self.assertTrue(box == geom.Box2D(box))
+            self.assertFalse(box != geom.Box2D(box))
+
     def testEmpty(self):
         box = geom.Box2D()
         self.assertTrue(box.isEmpty())
