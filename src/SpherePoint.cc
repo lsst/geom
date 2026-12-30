@@ -226,8 +226,8 @@ std::pair<geom::Angle, geom::Angle> SpherePoint::getTangentPlaneOffset(SpherePoi
     double const sinAlphaDiff = std::sin(alpha2 - alpha1);
 
     double const div = cosDelta1 * cosAlphaDiff * cosDelta2 + sinDelta1 * sinDelta2;
-    double const xi = cosDelta1 * sinAlphaDiff / div;
-    double const eta = (cosDelta1 * cosAlphaDiff * sinDelta2 - sinDelta1 * cosDelta2) / div;
+    double const xi = cosDelta2 * sinAlphaDiff / div;
+    double const eta = (cosDelta1 * sinDelta2 - sinDelta1 * cosDelta2 * cosAlphaDiff) / div;
 
     return std::make_pair(xi * geom::radians, eta * geom::radians);
 }

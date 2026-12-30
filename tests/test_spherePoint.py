@@ -898,6 +898,27 @@ class SpherePointTestSuite(lsst.utils.tests.TestCase):
                 for i in range(2):
                     self.assertAnglesAlmostEqual(offset[i], expectedOffset[i])
 
+    def testTangentPlaneOffsetProjection(self):
+        """Test that offsets on a tangent plane are gnomonic projections with
+        the tangent point at the point itself.
+        """
+        for dec0 in (-85.0, -30.0, 0.0, 60.0):
+            c0 = SpherePoint(359.9, dec0, geom.degrees)
+            normal = np.array(c0.getVector())
+            east = np.cross([0.0, 0.0, 1.0], normal)
+            east /= np.linalg.norm(east)
+            north = np.cross(normal, east)
+            for bearing in (0.0, 70.0, 200.0):
+                for distance in (0.001, 0.1, 10.0):
+                    c1 = c0.offset(bearing*geom.degrees, distance*geom.degrees)
+                    vector = np.array(c1.getVector())
+                    xi, eta = c0.getTangentPlaneOffset(c1)
+                    scale = np.dot(vector, normal)
+                    self.assertAnglesAlmostEqual(xi, np.dot(vector, east)/scale*geom.radians,
+                                                 maxDiff=1e-6*geom.arcseconds)
+                    self.assertAnglesAlmostEqual(eta, np.dot(vector, north)/scale*geom.radians,
+                                                 maxDiff=1e-6*geom.arcseconds)
+
     def testIterResult(self):
         """Test if iteration returns the expected values.
         """
