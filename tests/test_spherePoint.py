@@ -826,6 +826,9 @@ class SpherePointTestSuite(lsst.utils.tests.TestCase):
                 # offsetting point1 by bearing and distance should produce the same result as point2
                 newPoint = point1.offset(bearing, distance)
                 self.assertIsInstance(newPoint, SpherePoint)
+                if not (point1.isFinite() and point2.isFinite()):
+                    self.assertFalse(newPoint.isFinite())
+                    continue
                 self.assertSpherePointsAlmostEqual(point2, newPoint)
                 if newPoint.atPole():
                     self.assertAnglesAlmostEqual(newPoint.getLongitude(), 0*degrees)

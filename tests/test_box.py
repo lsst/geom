@@ -606,8 +606,9 @@ class SharedBoxTestCase(lsst.utils.tests.TestCase):
             box = boxClass.makeCenteredBox(center, size)
             if all(size.gt(0)):
                 self.assertIsNotNone(box, msg=msg)
-                self.assertPairsAlmostEqual(box.getCenter(), center, maxDiff=precision, msg=msg)
-                self.assertPairsAlmostEqual(box.getDimensions(), size, msg=msg)
+                if all(np.isfinite(size)):  # an infinite box has no center
+                    self.assertPairsAlmostEqual(box.getCenter(), center, maxDiff=precision, msg=msg)
+                    self.assertPairsAlmostEqual(box.getDimensions(), size, msg=msg)
             else:
                 self.assertTrue(box.isEmpty(), msg=msg)
         elif boxClass == geom.Box2I:
