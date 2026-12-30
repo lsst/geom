@@ -23,6 +23,7 @@
 Tests for pickles of some afw types
 """
 
+import copy
 import unittest
 import pickle
 
@@ -53,6 +54,11 @@ class PickleBase:
         pickled = pickle.dumps(self.data)
         newData = pickle.loads(pickled)
         self.assertPickled(newData)
+
+    def testCopy(self):
+        """Test the functions of the copy module, which use the same methods"""
+        self.assertPickled(copy.copy(self.data))
+        self.assertPickled(copy.deepcopy(self.data))
 
 
 class AngleTestCase(PickleBase, unittest.TestCase):
@@ -129,6 +135,48 @@ class Box2ITestCase(PickleBase, unittest.TestCase):
     def setUp(self):
         p, e = lsst.geom.Point2I(1, 2), lsst.geom.Extent2I(1, 1)
         self.data = lsst.geom.Box2I(p, e)
+
+
+class EmptyBox2DTestCase(PickleBase, unittest.TestCase):
+
+    def setUp(self):
+        self.data = lsst.geom.Box2D()
+
+
+class EmptyBox2ITestCase(PickleBase, unittest.TestCase):
+
+    def setUp(self):
+        self.data = lsst.geom.Box2I()
+
+
+class IntervalITestCase(PickleBase, unittest.TestCase):
+
+    def setUp(self):
+        self.data = lsst.geom.IntervalI(min=-3, max=5)
+
+
+class IntervalDTestCase(PickleBase, unittest.TestCase):
+
+    def setUp(self):
+        self.data = lsst.geom.IntervalD(min=-3.5, max=5.25)
+
+
+class EmptyIntervalITestCase(PickleBase, unittest.TestCase):
+
+    def setUp(self):
+        self.data = lsst.geom.IntervalI()
+
+
+class EmptyIntervalDTestCase(PickleBase, unittest.TestCase):
+
+    def setUp(self):
+        self.data = lsst.geom.IntervalD()
+
+
+class AngleUnitTestCase(PickleBase, unittest.TestCase):
+
+    def setUp(self):
+        self.data = lsst.geom.arcminutes
 
 
 class AffineTransformTestCase(PickleBase, unittest.TestCase):

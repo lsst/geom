@@ -95,9 +95,14 @@ void declareCommonIntervalInterface(PyClass &cls) {
     cls.def("clippedTo", &T::clippedTo);
     cls.def("__str__", &T::toString);
     cpputils::python::addOutputOp(cls, "__repr__");
-    cls.def("__reduce__", [cls](IntervalD const &self) {
-        return py::make_tuple(cls, make_tuple(py::cast(self.getMin()), py::cast(self.getMax())));
-    });
+    cls.def(py::pickle(
+            [](T const &self) { return py::make_tuple(self.isEmpty(), self.getMin(), self.getMax()); },
+            [](py::tuple const &state) {
+                if (state[0].cast<bool>()) {
+                    return T();
+                }
+                return T::fromMinMax(state[1].cast<Element>(), state[2].cast<Element>());
+            }));
 }
 
 }  // namespace

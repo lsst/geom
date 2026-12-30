@@ -137,8 +137,10 @@ void wrapBox(cpputils::python::WrapperCollection & wrappers) {
                 return py::str("(minimum={}, maximum={})")
                     .format(py::str(py::cast(self.getMin())), py::str(py::cast(self.getMax())));
             });
+            // The constructor from two corners would swap those of an empty box.
             cls.def("__reduce__", [cls](Box2I const &self) {
-                return py::make_tuple(cls, make_tuple(py::cast(self.getMin()), py::cast(self.getMax())));
+                return py::make_tuple(cls,
+                                      make_tuple(py::cast(self.getMin()), py::cast(self.getDimensions())));
             });
             auto getSlices = [](Box2I const &self) {
                 return py::make_tuple(py::slice(self.getBeginY(), self.getEndY(), 1),
