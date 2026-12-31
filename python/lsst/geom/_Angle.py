@@ -37,6 +37,3 @@ class AngleUnit:  # noqa: F811
         if isinstance(other, (Angle, AngleUnit)):
             raise NotImplementedError
         return AngleUnit._rmul(self, other)
-
-    def __reduce__(self):
-        return (AngleUnit, (1.0*self,))

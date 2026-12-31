@@ -63,6 +63,8 @@ void wrapAngle(cpputils::python::WrapperCollection & wrappers) {
                     py::is_operator());
             cls.def("_rmul", [](AngleUnit const& self, double other) { return other * self; },
                     py::is_operator());
+            cls.def(py::pickle([](AngleUnit const& self) { return (1.0 * self).asRadians(); },
+                               [](double inRadians) { return AngleUnit(inRadians); }));
             mod.attr("radians") = py::cast(radians);
             mod.attr("degrees") = py::cast(degrees);
             mod.attr("hours") = py::cast(hours);

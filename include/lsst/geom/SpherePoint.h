@@ -358,10 +358,11 @@ public:
     /**
      * Get the offset from a tangent plane centered at this point to another point
      *
-     * This is suitable only for small angles.
+     * This is the gnomonic projection of the other point, so the offsets are longer than the
+     * angles on the sky, by a third of the cube of the distance in radians.
      *
-     * @param[in] other Coordinate to which to compute offset
-     * @returns pair of Angles: Longitude and Latitude offsets
+     * @param[in] other Coordinate to which to compute offset; must be less than 90 degrees away
+     * @returns pair of Angles: offsets to the east and to the north at this point
      */
     std::pair<Angle, Angle> getTangentPlaneOffset(SpherePoint const& other) const;
 

@@ -132,7 +132,7 @@ def assertPairsAlmostEqual(testCase, pair0, pair1, maxDiff=1e-7, msg="Pairs diff
 
     pairDiff = [float(pair1[i] - pair0[i]) for i in range(2)]
     measDiff = math.hypot(*pairDiff)
-    if measDiff > maxDiff:
+    if not measDiff <= maxDiff:  # also true for NaN
         testCase.fail("%s: measured radial distance = %s > maxDiff = %s, pair0=(%r, %r), pair1=(%r, %r)" %
                       (msg, measDiff, maxDiff, pair0[0], pair0[1], pair1[0], pair1[1]))
 
@@ -177,7 +177,7 @@ def assertPairListsAlmostEqual(testCase, list0, list1, maxDiff=1e-7, msg=None):
     diffArr = np.array([(val0[0] - val1[0], val0[1] - val1[1])
                         for val0, val1 in zip(list0, list1)], dtype=float)
     sepArr = np.hypot(diffArr[:, 0], diffArr[:, 1])
-    badArr = sepArr > maxDiff
+    badArr = ~(sepArr <= maxDiff)  # also true for NaN
     if np.any(badArr):
         maxInd = np.argmax(sepArr)
         testCase.fail("PairLists differ in %s places; max separation is at %s: %s > %s%s" %
@@ -207,7 +207,7 @@ def assertSpherePointsAlmostEqual(testCase, sp0, sp1, maxSep=0.001*arcseconds, m
     AssertionError
         The SpherePoints are not equal.
     """
-    if sp0.separation(sp1) > maxSep:
+    if not sp0.separation(sp1) <= maxSep:  # also true for NaN
         testCase.fail("Angular separation between %s and %s = %s\" > maxSep = %s\"%s" %
                       (sp0, sp1, sp0.separation(sp1).asArcseconds(), maxSep.asArcseconds(), extraMsg(msg)))
 
@@ -238,7 +238,7 @@ def assertSpherePointListsAlmostEqual(testCase, splist0, splist1, maxSep=0.001*a
     testCase.assertEqual(len(splist0), len(splist1), msg=msg)
     sepArr = np.array([sp0.separation(sp1)
                        for sp0, sp1 in zip(splist0, splist1)])
-    badArr = sepArr > maxSep
+    badArr = ~(sepArr <= maxSep)  # also true for NaN
     if np.any(badArr):
         maxInd = np.argmax(sepArr)
         testCase.fail("SpherePointLists differ in %s places; max separation is at %s: %s\" > %s\"%s" %

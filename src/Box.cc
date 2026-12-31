@@ -479,8 +479,7 @@ bool Box2D::operator==(Box2D const& other) const noexcept {
 }
 
 bool Box2D::operator!=(Box2D const& other) const noexcept {
-    return !(other.isEmpty() && other.isEmpty()) &&
-           (other._minimum != this->_minimum || other._maximum != this->_maximum);
+    return !(*this == other);
 }
 
 std::size_t Box2D::hash_value() const noexcept {

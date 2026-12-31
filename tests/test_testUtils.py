@@ -105,6 +105,23 @@ class TestTestUtils(lsst.utils.tests.TestCase):
         with self.assertRaises(AssertionError):
             self.assertAnglesAlmostEqual(ang1, ang0)
 
+    def testNaNPositions(self):
+        """Test that positions that are NaN are not almost equal to others."""
+        nan = float("NaN")
+        for bad, good in (((nan, 1.0), (2.0, 1.0)), ((2.0, nan), (2.0, 1.0))):
+            for pair0, pair1 in ((bad, good), (good, bad)):
+                with self.assertRaises(AssertionError):
+                    self.assertPairsAlmostEqual(pair0, pair1)
+                with self.assertRaises(AssertionError):
+                    self.assertPairListsAlmostEqual([good, pair0], [good, pair1])
+                point0 = lsst.geom.SpherePoint(*pair0, lsst.geom.degrees)
+                point1 = lsst.geom.SpherePoint(*pair1, lsst.geom.degrees)
+                goodPoint = lsst.geom.SpherePoint(*good, lsst.geom.degrees)
+                with self.assertRaises(AssertionError):
+                    self.assertSpherePointsAlmostEqual(point0, point1)
+                with self.assertRaises(AssertionError):
+                    self.assertSpherePointListsAlmostEqual([goodPoint, point0], [goodPoint, point1])
+
     def testAssertBoxesAlmostEqual(self):
         """Test assertBoxesAlmostEqual"""
         for min0 in ((0, 0), (-1000.5, 5000.1)):
